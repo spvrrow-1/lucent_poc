@@ -1,0 +1,7 @@
+Keyword,Scope,Reason,Direction
+kontofuehrung,DEBIT_GIRO,Bank account fee - no invoice,outgoing
+bankgebuehr,DEBIT_GIRO,Bank fee - no invoice,outgoing
+ust-vorauszahlung,All,Tax prepayment - no invoice,outgoing
+sozialversicherung,All,Social security contribution - no invoice,outgoing
+kartenabrechnung,DEBIT_GIRO,Card settlement - covered by the card statement,outgoing
+umbuchung,All,Internal transfer between own accounts,any

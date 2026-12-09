@@ -1,0 +1,17 @@
+body { font-family: system-ui, sans-serif; margin: 2rem; color: #1d1d1f; }
+header { display: flex; align-items: center; gap: 1rem; }
+h1 { font-size: 1.4rem; margin: 0; }
+h2 { font-size: 1.05rem; margin-top: 2rem; }
+.badge { font-size: .75rem; padding: .15rem .5rem; border-radius: 4px; background: #eee; }
+.controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1.5rem 0; }
+button { padding: .45rem .9rem; cursor: pointer; }
+.summary { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .9rem; }
+.summary b { font-size: 1.2rem; display: block; }
+table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.s-found { color: #1b7f3b; }
+.s-needs-review { color: #a15c00; font-weight: 600; }
+.s-missing { color: #b3261e; font-weight: 600; }
+.review button { font-size: .75rem; padding: .15rem .4rem; margin-right: .25rem; }
+#msg { font-size: .85rem; color: #555; }

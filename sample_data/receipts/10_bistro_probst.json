@@ -1,0 +1,43 @@
+{
+  "_note": "Synthetic demo data in the shape of a Document Intelligence analyzeResult.",
+  "analyzeResult": {
+    "modelId": "prebuilt-invoice",
+    "content": "Bistro am Hafen\nBistro am Hafen Beleg\n25.03.2026\nBewirtung, bezahlt von Anna Probst\nTotal 38,00 EUR\nMwSt 7% enthalten",
+    "pages": [
+      {
+        "pageNumber": 1
+      }
+    ],
+    "documents": [
+      {
+        "docType": "invoice",
+        "confidence": 0.92,
+        "fields": {
+          "VendorName": {
+            "type": "string",
+            "valueString": "Bistro am Hafen",
+            "confidence": 0.92
+          },
+          "InvoiceDate": {
+            "type": "date",
+            "valueDate": "2026-03-25",
+            "confidence": 0.92
+          },
+          "InvoiceTotal": {
+            "type": "currency",
+            "confidence": 0.92,
+            "valueCurrency": {
+              "amount": 38.0,
+              "currencyCode": "EUR"
+            }
+          }
+        },
+        "boundingRegions": [
+          {
+            "pageNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

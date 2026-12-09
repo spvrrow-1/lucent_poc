@@ -1,0 +1,48 @@
+{
+  "_note": "Synthetic demo data in the shape of a Document Intelligence analyzeResult.",
+  "analyzeResult": {
+    "modelId": "prebuilt-invoice",
+    "content": "Beispiel Telekom AG\nRechnung TK-100200-0326\nKundennummer 100200\nMobilfunk Business Tarif\nNetto 42,01 EUR\nMwSt 19% 7,98 EUR\nGesamtbetrag 49,99 EUR",
+    "pages": [
+      {
+        "pageNumber": 1
+      }
+    ],
+    "documents": [
+      {
+        "docType": "invoice",
+        "confidence": 0.96,
+        "fields": {
+          "VendorName": {
+            "type": "string",
+            "valueString": "Beispiel Telekom AG",
+            "confidence": 0.96
+          },
+          "InvoiceDate": {
+            "type": "date",
+            "valueDate": "2026-03-01",
+            "confidence": 0.96
+          },
+          "InvoiceTotal": {
+            "type": "currency",
+            "confidence": 0.96,
+            "valueCurrency": {
+              "amount": 49.99,
+              "currencyCode": "EUR"
+            }
+          },
+          "InvoiceId": {
+            "type": "string",
+            "valueString": "TK-100200-0326",
+            "confidence": 0.96
+          }
+        },
+        "boundingRegions": [
+          {
+            "pageNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

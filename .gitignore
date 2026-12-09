@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets: Document Intelligence endpoint/key and any local overrides
+.env
+.env.*
+!.env.example
+
+# Runtime data: receipts, statements, extraction cache, reports, reviews.
+# Real financial documents must never reach the repository.
+data/
+*.pdf
+*.PDF
+*.xlsx
+*.sqlite3
+
+# The synthetic demo receipts are the only PDFs that belong in git.
+!sample_data/receipts/*.pdf
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

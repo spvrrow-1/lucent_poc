@@ -1,0 +1,39 @@
+# Line endings, decided here instead of by whoever's machine last touched a file.
+#
+# WHY: without this, git stores whatever bytes it is handed. Windows editors
+# write CRLF, the Linux sandbox writes LF, and every file that has been through
+# both shows up as "modified" with an identical add and delete count on every
+# single line. It has cost real time twice: nine files were reported changed
+# when none of them were, and working out which of them actually mattered meant
+# comparing diff line counts by hand. Worse, a push was rejected because a
+# rebase refused to run over a working tree full of that noise.
+#
+# `text=auto` means: normalise to LF inside the repository, hand each machine
+# whatever its checkout wants. Diffs then show what changed and nothing else,
+# on any platform, for anybody.
+* text=auto
+
+# PowerShell reads fine either way, but the Windows tooling around it - and
+# anyone opening one of these in Notepad - expects CRLF, and these scripts are
+# the entry point people double-click.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Shipped to a Linux host, so LF regardless of where they were edited.
+*.sh text eol=lf
+
+# Never touched. Content detection usually gets these right on its own; saying
+# so explicitly means a seed workbook can never be corrupted by a normalisation
+# pass somebody runs years from now.
+*.xlsx binary
+*.xlsm binary
+*.xltx binary
+*.docx binary
+*.pptx binary
+*.pdf binary
+*.PDF binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.sqlite3 binary

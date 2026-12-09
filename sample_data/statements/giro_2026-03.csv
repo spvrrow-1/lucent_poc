@@ -1,0 +1,9 @@
+﻿Buchungstag;Valutadatum;Beguenstigter/Zahlungspflichtiger;Verwendungszweck;Buchungstext;Betrag;Auszugsnummer
+03.03.2026;03.03.2026;Muster Buerobedarf GmbH;RE-2026-0311 Bueromaterial;Lastschrift;-84,90;3
+05.03.2026;05.03.2026;Beispiel Telekom AG;Kd-Nr 100200 Rechnung 03/2026;Folgelastschrift;-49,99;3
+10.03.2026;10.03.2026;Max Muster;Ueberweisung Online 1/MAX MUSTER Ref.: Honorar Februar 2026;Ueberweisung;-2.400,00;3
+12.03.2026;12.03.2026;Stadtwerke Musterstadt;Abschlag Strom Vertrag 55501;Lastschrift;-120,00;3
+15.03.2026;15.03.2026;Musterbank;Kontofuehrung 03/2026;Entgelt;-9,90;3
+20.03.2026;20.03.2026;Kunde Beispiel AG;Rechnung OUT-2026-02-01;Gutschrift;5.000,00;3
+25.03.2026;25.03.2026;Finanzamt Musterstadt;UST-Vorauszahlung 02/2026;Ueberweisung;-1.234,56;3
+28.03.2026;28.03.2026;Anna Probst;Reisekosten Erstattung Kundentermin;Ueberweisung;-61,40;3

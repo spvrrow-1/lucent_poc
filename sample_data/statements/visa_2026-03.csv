@@ -1,0 +1,6 @@
+"Umsatz getaetigt von";"Belegdatum";"Buchungsdatum";"Originalbetrag";"Originalwaehrung";"Umrechnungskurs";"Buchungsbetrag";"Buchungswaehrung";"Transaktionsbeschreibung";"Transaktionsbeschreibung Zusatz";"Buchungsreferenz";"Gebuehrenschluessel";"Laenderkennzeichen";"BAR-Entgelt+Buchungsreferenz";"AEE+Buchungsreferenz";"Abrechnungskennzeichen"
+"XXXX XXXX XXXX 0000";"14.03.26";"16.03.26";"45,00";"CHF";"0,94000";"-47,87";"EUR";"FONDUE STUBE BEISPIEL";"ZUERICH CHF 45,00 0,94000";"100001";"";"CH";"";"";""
+"XXXX XXXX XXXX 0000";"18.03.26";"19.03.26";"52,00";"EUR";"";"-52,00";"EUR";"TRATTORIA SOLE";"MUENCHEN";"100002";"";"DE";"";"";""
+"XXXX XXXX XXXX 0000";"20.03.26";"21.03.26";"12,80";"EUR";"";"-12,80";"EUR";"KAFFEEBAR BOHNE";"MUENCHEN";"100003";"";"DE";"";"";""
+"XXXX XXXX XXXX 0000";"22.03.26";"23.03.26";"19,99";"EUR";"";"-19,99";"EUR";"DEVTOOLS EXAMPLE INC";"ONLINE";"100004";"";"US";"";"";""
+"XXXX XXXX XXXX 0000";"31.03.26";"31.03.26";"132,66";"EUR";"";"125,89";"EUR";"AUSGLEICH KARTENKONTO";"";"100005";"";"DE";"";"";""

@@ -1,0 +1,48 @@
+{
+  "_note": "Synthetic demo data in the shape of a Document Intelligence analyzeResult.",
+  "analyzeResult": {
+    "modelId": "prebuilt-invoice",
+    "content": "Max Muster\nInvoice INV-MM-2026-02\nInvoice date 28.02.2026\nSoftware development, February\nTotal 2.400,00 EUR\nNo VAT: reverse charge",
+    "pages": [
+      {
+        "pageNumber": 1
+      }
+    ],
+    "documents": [
+      {
+        "docType": "invoice",
+        "confidence": 0.95,
+        "fields": {
+          "VendorName": {
+            "type": "string",
+            "valueString": "Max Muster",
+            "confidence": 0.95
+          },
+          "InvoiceDate": {
+            "type": "date",
+            "valueDate": "2026-02-28",
+            "confidence": 0.95
+          },
+          "InvoiceTotal": {
+            "type": "currency",
+            "confidence": 0.95,
+            "valueCurrency": {
+              "amount": 2400.0,
+              "currencyCode": "EUR"
+            }
+          },
+          "InvoiceId": {
+            "type": "string",
+            "valueString": "INV-MM-2026-02",
+            "confidence": 0.95
+          }
+        },
+        "boundingRegions": [
+          {
+            "pageNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

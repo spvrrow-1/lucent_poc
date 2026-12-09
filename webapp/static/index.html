@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucent PoC - receipt reconciliation</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>Lucent PoC</h1>
+    <span id="mode" class="badge"></span>
+  </header>
+
+  <section class="controls">
+    <button id="run">Run reconciliation</button>
+    <label>Receipt (PDF/JSON) <input type="file" id="receipt" accept=".pdf,.json"></label>
+    <label>Statement (CSV) <input type="file" id="statement" accept=".csv"></label>
+    <span id="msg"></span>
+  </section>
+
+  <section id="summary" class="summary"></section>
+
+  <h2>Charges</h2>
+  <table>
+    <thead><tr><th>Status</th><th>Date</th><th>Account</th><th>Amount</th><th>Vendor</th>
+      <th>Receipt(s)</th><th>Suggested name</th><th>Notes</th><th>Review</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <h2>Missing invoices</h2>
+  <ul id="missing"></ul>
+
+  <h2>Receipts without a charge</h2>
+  <ul id="unmatched"></ul>
+
+  <h2>Ignored lines</h2>
+  <ul id="ignored"></ul>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

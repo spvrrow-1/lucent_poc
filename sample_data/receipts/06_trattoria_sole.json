@@ -1,0 +1,43 @@
+{
+  "_note": "Synthetic demo data in the shape of a Document Intelligence analyzeResult.",
+  "analyzeResult": {
+    "modelId": "prebuilt-invoice",
+    "content": "Trattoria Sole\nRestaurant Beleg Nr 2231\n18.03.2026 13:05\nPasta, Salat, Wasser\nTotal 46,00 EUR\nMwSt 7% enthalten\nKartenzahlung VISA",
+    "pages": [
+      {
+        "pageNumber": 1
+      }
+    ],
+    "documents": [
+      {
+        "docType": "invoice",
+        "confidence": 0.94,
+        "fields": {
+          "VendorName": {
+            "type": "string",
+            "valueString": "Trattoria Sole",
+            "confidence": 0.94
+          },
+          "InvoiceDate": {
+            "type": "date",
+            "valueDate": "2026-03-18",
+            "confidence": 0.94
+          },
+          "InvoiceTotal": {
+            "type": "currency",
+            "confidence": 0.94,
+            "valueCurrency": {
+              "amount": 46.0,
+              "currencyCode": "EUR"
+            }
+          }
+        },
+        "boundingRegions": [
+          {
+            "pageNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

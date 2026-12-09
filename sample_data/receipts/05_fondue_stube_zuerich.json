@@ -1,0 +1,43 @@
+{
+  "_note": "Synthetic demo data in the shape of a Document Intelligence analyzeResult.",
+  "analyzeResult": {
+    "modelId": "prebuilt-invoice",
+    "content": "Fondue Stube Beispiel\nRestaurant Quittung Nr 518\n14.03.2026 20:15\nFondue fuer 1, Mineralwasser\nTotal 45,00 CHF\nMWST 8.1% inbegriffen\nKartenzahlung VISA",
+    "pages": [
+      {
+        "pageNumber": 1
+      }
+    ],
+    "documents": [
+      {
+        "docType": "invoice",
+        "confidence": 0.93,
+        "fields": {
+          "VendorName": {
+            "type": "string",
+            "valueString": "Fondue Stube Beispiel",
+            "confidence": 0.93
+          },
+          "InvoiceDate": {
+            "type": "date",
+            "valueDate": "2026-03-14",
+            "confidence": 0.93
+          },
+          "InvoiceTotal": {
+            "type": "currency",
+            "confidence": 0.93,
+            "valueCurrency": {
+              "amount": 45.0,
+              "currencyCode": "CHF"
+            }
+          }
+        },
+        "boundingRegions": [
+          {
+            "pageNumber": 1
+          }
+        ]
+      }
+    ]
+  }
+}

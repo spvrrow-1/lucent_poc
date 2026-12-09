@@ -1,0 +1,14 @@
+DescriptorKeyword,CanonicalName,ExpenseType,NeedsReceipt
+muster buerobedarf,Muster Buerobedarf GmbH,Office supplies,Yes
+papier & co,Papier & Co KG,Office supplies,Yes
+beispiel telekom,Beispiel Telekom AG,Telecom,Yes
+stadtwerke musterstadt,Stadtwerke Musterstadt,Utilities,Yes
+cloudhost example,CloudHost Example Ltd,Hosting,Yes
+devtools example,DevTools Example Inc,Software,Yes
+coworking hub,Coworking Hub Example,Rent,Yes
+trattoria sole,Trattoria Sole,Meals,Yes
+kaffeebar bohne,Kaffeebar Bohne,Meals,Yes
+fondue stube,Fondue Stube Beispiel,Meals,Yes
+tankstelle nord,Tankstelle Nord,Fuel,Yes
+taxi zentrale beispiel,Taxi Zentrale Beispiel,Travel,Yes
+max muster,Max Muster (contractor),Contractor,Yes

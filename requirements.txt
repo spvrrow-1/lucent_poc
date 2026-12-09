@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-multipart==0.0.20
+pypdf==6.12.2
+reportlab==4.2.5
+requests==2.34.2
+# Only needed when DI_ENDPOINT is set and DI_KEY is empty (Entra ID token auth)
+azure-identity==1.19.0
