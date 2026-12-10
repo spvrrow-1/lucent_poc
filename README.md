@@ -1,5 +1,3 @@
-<!-- TODO Luca: rewrite 2-3 sentences in your own words before publishing. -->
-
 # Lucent (proof of concept)
 
 A small local tool that reads receipts and bank or card exports, matches each charge to its receipt and lists the charges that still have no invoice.
@@ -25,10 +23,10 @@ This repository is a reduced proof-of-concept version of that tool. It contains 
 Python 3 (tested with 3.13), FastAPI, pypdf, reportlab for the sample PDFs. No database: input files and a JSON report live in one data directory.
 
 ```mermaid
-flowchart LR
-  R[receipts PDF/JSON] --> X[di_client: Azure or demo] --> G[classifier gate] --> M[matcher]
-  S[statement CSVs] --> P[charges_parser] --> I[ignore rules + aliases] --> M
-  M --> J[reconciliation.json] --> W[local web UI / review]
+flowchart TB
+  R["Receipts<br/>PDF + JSON"] --> X["di_client<br/>Azure or demo"] --> G["Classifier gate"] --> M["Matcher"]
+  S["Statement CSVs"] --> P["charges_parser"] --> I["Ignore rules<br/>and aliases"] --> M
+  M --> J["reconciliation.json"] --> W["Local web UI<br/>review"]
 ```
 
 `pipeline.py` is the glue. `matcher.py` and `bookkeeping/` hold the rules I found the hard way on real months:
