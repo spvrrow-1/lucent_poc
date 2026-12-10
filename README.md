@@ -1,4 +1,4 @@
-<!-- TODO Luca: rewrite 2-3 sentences in your own words before publishing. Decide whether to mention AI coding assistance. -->
+<!-- TODO Luca: rewrite 2-3 sentences in your own words before publishing. -->
 
 # Lucent (proof of concept)
 
