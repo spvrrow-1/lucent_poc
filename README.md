@@ -26,7 +26,7 @@ Python 3 (tested with 3.13), FastAPI, pypdf, reportlab for the sample PDFs. No d
 flowchart TB
   R["Receipts<br/>PDF + JSON"] --> X["di_client<br/>Azure or demo"] --> G["Classifier gate"] --> M["Matcher"]
   S["Statement CSVs"] --> P["charges_parser"] --> I["Ignore rules<br/>and aliases"] --> M
-  M --> J["reconciliation.json"] --> W["Local web UI<br/>review"]
+  M --> J["JSON report"] --> W["Web UI<br/>for review"]
 ```
 
 `pipeline.py` is the glue. `matcher.py` and `bookkeeping/` hold the rules I found the hard way on real months:
