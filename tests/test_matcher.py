@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Matching rules in isolation. All fixtures are invented."""
 from types import SimpleNamespace
 

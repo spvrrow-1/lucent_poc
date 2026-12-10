@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """End-to-end pass over the synthetic sample data (demo mode, no network)."""
 import io
 

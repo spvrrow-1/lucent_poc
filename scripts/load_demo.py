@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Copy the synthetic sample data into the data directory (default ./data).
 
     python scripts/load_demo.py

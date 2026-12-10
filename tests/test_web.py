@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Local web API: happy path and the local-only guards."""
 import pytest
 from fastapi.testclient import TestClient

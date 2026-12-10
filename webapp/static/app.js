@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Luca Knaak
 // All data is written with textContent, never innerHTML.
 const $ = (id) => document.getElementById(id);
 

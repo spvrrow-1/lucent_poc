@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """Candidate selection for matcher.match(): uniqueness first, never guess.
 
 THE PROBLEM

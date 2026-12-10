@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Generate the synthetic demo data in sample_data/.
 
 Every company, person, amount and number below is invented. The JSON files

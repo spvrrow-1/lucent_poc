@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """Shared, direction-aware exclusions for already parsed statement transactions.
 
 Direction comes from account-specific signed amounts, never memo keywords.

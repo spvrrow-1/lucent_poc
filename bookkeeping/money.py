@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """German statement amounts. Account-specific signs stay at the parser boundary."""
 import re
 

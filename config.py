@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """Central configuration. Everything comes from environment variables.
 
 No secrets are stored in the code or in the repository. Copy .env.example to

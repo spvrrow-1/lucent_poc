@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """Document-type gate for the receipt pool.
 
 WHY THIS EXISTS

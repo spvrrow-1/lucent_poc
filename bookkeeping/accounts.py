@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """Statement buckets and the card schemes that pay into them.
 
 A bucket is one statement source (a card or the Giro account). The last four

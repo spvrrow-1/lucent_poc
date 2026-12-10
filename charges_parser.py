@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """Deterministic statement-CSV parser for the reconciliation engine.
 
 No OCR, no fuzzy guessing: CSV structure, German number normalization and

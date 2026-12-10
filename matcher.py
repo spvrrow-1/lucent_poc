@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """Amount-first matching of statement charges to extracted invoices.
 
 Deterministic. No fuzzy OCR here - the invoice's vendor/amount/date already came

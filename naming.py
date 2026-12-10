@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """Deterministic filename for a matched receipt.
 
 Filename:  {YYYY}.{MM}.{DD}_{vendor}_IN_EUR {amount}.pdf

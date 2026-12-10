@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Local web UI and JSON API for the reconciliation pass.
 
 Single user, single machine. Requests to /api/ are refused unless they come

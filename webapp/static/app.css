@@ -1,3 +1,7 @@
+/*
+ * SPDX-License-Identifier: MIT
+ * Copyright (c) 2026 Luca Knaak
+ */
 body { font-family: system-ui, sans-serif; margin: 2rem; color: #1d1d1f; }
 header { display: flex; align-items: center; gap: 1rem; }
 h1 { font-size: 1.4rem; margin: 0; }

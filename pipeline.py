@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """One reconciliation pass over a data directory.
 
     receipts/   *.pdf (optionally with a same-named *.json extraction result)

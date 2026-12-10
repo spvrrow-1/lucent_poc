@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
 """Statement CSV parsing and direction-aware ignore rules, on the synthetic exports."""
 from pathlib import Path
 

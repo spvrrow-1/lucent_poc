@@ -75,3 +75,7 @@ What I would do next:
 - Add authentication before the tool ever leaves localhost.
 - Let a confirmed match actually rename and file the receipt.
 - Fuzz the CSV parsers and the upload endpoint.
+
+## License
+
+This is a logical fork of an internal tool I built as a working student at Deep Network GmbH. The original code is MIT-licensed by Deep Network GmbH (see [LICENSE-DEEPNETWORK](LICENSE-DEEPNETWORK)). My changes and additions are MIT-licensed under my name (see [LICENSE](LICENSE)). Source files say which notice applies in their header.

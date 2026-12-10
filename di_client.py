@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Luca Knaak
+# Portions Copyright (c) 2026 Deep Network GmbH
 """Receipt extraction: Azure AI Document Intelligence, or a local demo mode.
 
 Azure mode (DI_ENDPOINT set): a thin REST wrapper around the prebuilt-invoice
