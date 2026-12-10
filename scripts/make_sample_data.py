@@ -18,6 +18,7 @@ from reportlab.pdfgen import canvas
 ROOT = Path(__file__).resolve().parents[1] / "sample_data"
 RECEIPTS = ROOT / "receipts"
 STATEMENTS = ROOT / "statements"
+UPLOAD = ROOT / "upload_example"
 
 # (file stem, vendor, date, total, currency, invoice id, confidence, body lines)
 RECEIPT_SPECS = [
@@ -147,7 +148,19 @@ def _write_statements():
     (STATEMENTS / "visa_2026-03.csv").write_bytes(("\n".join(lines) + "\n").encode("iso-8859-1"))
 
 
+# A receipt for one of the "missing" demo charges, WITHOUT a JSON sidecar.
+# Uploading it in the web UI shows the offline fallback at work: it reads the
+# PDF text, pairs the receipt with the Amex charge and leaves it for review.
+UPLOAD_EXAMPLE = ("tankstelle_nord_2026-03-04", "Tankstelle Nord GmbH",
+                  ["Nordring 12, 12345 Musterstadt", "Quittung Nr 4471", "04.03.2026 08:12",
+                   "Super E10 38,50 l x 1,696", "Netto 54,87 EUR", "MwSt 19% 10,43 EUR",
+                   "Summe 65,30 EUR", "Kartenzahlung AMEX"])
+
+
 def main():
+    UPLOAD.mkdir(parents=True, exist_ok=True)
+    stem, vendor, body = UPLOAD_EXAMPLE
+    _pdf(UPLOAD / f"{stem}.pdf", vendor, body)
     RECEIPTS.mkdir(parents=True, exist_ok=True)
     for stem, vendor, date, total, cur, inv_id, conf, body in RECEIPT_SPECS:
         _pdf(RECEIPTS / f"{stem}.pdf", vendor, body)
@@ -155,7 +168,8 @@ def main():
             json.dumps(_analyze_result(vendor, date, total, cur, inv_id, conf, body),
                        indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     _write_statements()
-    print(f"wrote {len(RECEIPT_SPECS)} receipts and 3 statement exports to {ROOT}")
+    print(f"wrote {len(RECEIPT_SPECS)} receipts, 3 statement exports and an upload example "
+          f"to {ROOT}")
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.hypothesis/
 
 # Secrets: Document Intelligence endpoint/key and any local overrides
 .env
@@ -18,8 +19,9 @@ data/
 *.xlsx
 *.sqlite3
 
-# The synthetic demo receipts are the only PDFs that belong in git.
+# The synthetic demo PDFs are the only PDFs that belong in git.
 !sample_data/receipts/*.pdf
+!sample_data/upload_example/*.pdf
 
 # Editors / OS
 .vscode/

@@ -10,32 +10,44 @@
   <header>
     <h1>Lucent PoC</h1>
     <span id="mode" class="badge"></span>
+    <span id="crypt" class="badge"></span>
+    <button id="logout" hidden>Sign out</button>
   </header>
 
-  <section class="controls">
-    <button id="run">Run reconciliation</button>
-    <label>Receipt (PDF/JSON) <input type="file" id="receipt" accept=".pdf,.json"></label>
-    <label>Statement (CSV) <input type="file" id="statement" accept=".csv"></label>
-    <span id="msg"></span>
+  <form id="login" class="login" hidden>
+    <label>Access token <input type="password" id="token" autocomplete="current-password" required></label>
+    <button type="submit">Sign in</button>
+  </form>
+
+  <p id="msg" role="status"></p>
+
+  <section id="app" hidden>
+    <section class="controls">
+      <button id="demo">Load demo data</button>
+      <button id="run">Run reconciliation</button>
+      <a id="export" class="button" href="/api/export.csv" download>Export CSV</a>
+      <label>Receipt (PDF/JSON) <input type="file" id="receipt" accept=".pdf,.json"></label>
+      <label>Statement (CSV) <input type="file" id="statement" accept=".csv"></label>
+    </section>
+
+    <section id="summary" class="summary"></section>
+
+    <h2>Charges</h2>
+    <table>
+      <thead><tr><th>Status</th><th>Date</th><th>Account</th><th>Amount</th><th>Vendor</th>
+        <th>Receipt(s)</th><th>Suggested name</th><th>Notes</th><th>Review</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <h2>Missing invoices</h2>
+    <ul id="missing"></ul>
+
+    <h2>Receipts without a charge</h2>
+    <ul id="unmatched"></ul>
+
+    <h2>Ignored lines</h2>
+    <ul id="ignored"></ul>
   </section>
-
-  <section id="summary" class="summary"></section>
-
-  <h2>Charges</h2>
-  <table>
-    <thead><tr><th>Status</th><th>Date</th><th>Account</th><th>Amount</th><th>Vendor</th>
-      <th>Receipt(s)</th><th>Suggested name</th><th>Notes</th><th>Review</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
-
-  <h2>Missing invoices</h2>
-  <ul id="missing"></ul>
-
-  <h2>Receipts without a charge</h2>
-  <ul id="unmatched"></ul>
-
-  <h2>Ignored lines</h2>
-  <ul id="ignored"></ul>
 
   <script src="/static/app.js"></script>
 </body>

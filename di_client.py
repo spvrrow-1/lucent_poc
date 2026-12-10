@@ -14,9 +14,10 @@ waits a month for its statement is not sent to the service again.
 Demo mode (no DI_ENDPOINT): nothing leaves the machine.
   1. A JSON file next to the PDF (same name, .json) is read as the service's
      analyzeResult. sample_data/receipts ships such pre-extracted examples.
-  2. Otherwise the PDF text layer is read with pypdf and a small regex
-     fallback guesses vendor, date and total. Its confidence is set low on
-     purpose, so every match built on it lands in needs-review.
+  2. Otherwise the PDF text layer is read with pypdf and offline_extract.py
+     guesses vendor, date, total and invoice number. Its confidence is low on
+     purpose and the invoice is marked as offline, so every match built on it
+     lands in needs-review.
 """
 
 import hashlib
@@ -26,9 +27,12 @@ import time
 from pathlib import Path
 
 import config
+import offline_extract
+import storage
 from matcher import Invoice
 
 _cred = None
+OFFLINE_MARKER = "_lucent_offline"
 
 
 def _di_headers(extra=None):
@@ -175,54 +179,36 @@ def _analyze_remote(file_bytes: bytes, source_file: str) -> dict:
 
 
 def _cached_remote(file_bytes: bytes, source_file: str) -> dict:
-    """Azure result, cached by SHA-256 of the file bytes."""
+    """Azure result, cached by SHA-256 of the file bytes. The cache file is
+    encrypted when LUCENT_DATA_KEY is set (see storage.py). A cache entry that
+    cannot be read with the current key counts as a miss and is rewritten."""
     digest = hashlib.sha256(file_bytes).hexdigest()
     path = Path(config.CACHE_DIR) / f"{digest}.json"
-    if path.is_file():
-        return json.loads(path.read_text(encoding="utf-8"))
+    try:
+        cached = storage.read_json(path)
+    except storage.StorageError:
+        cached = None
+    if isinstance(cached, dict):
+        return cached
     result = _analyze_remote(file_bytes, source_file)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result), encoding="utf-8")
+    storage.write_json(path, result)
     return result
 
 
 # ------------------------------------------------------------------ demo mode
 
-_DATE_PATTERNS = [
-    (r"\b(\d{4})-(\d{2})-(\d{2})\b", ("y", "m", "d")),
-    (r"\b(\d{2})\.(\d{2})\.(\d{4})\b", ("d", "m", "y")),
-]
-_TOTAL_RE = re.compile(
-    r"(?:gesamtbetrag|gesamt|summe|total|zu zahlen|betrag)\D{0,20}?"
-    r"(\d{1,3}(?:[.\s]\d{3})*[.,]\d{2}|\d+[.,]\d{2})", re.I)
-
-
 def _local_analyze(file_bytes: bytes) -> dict:
-    """Very small offline fallback: PDF text layer + regex. Returns an
-    analyzeResult-shaped dict with deliberately low confidence."""
+    """Offline fallback: PDF text layer plus the heuristics in offline_extract.
+    Returns an analyzeResult-shaped dict with low confidence and a marker, so
+    every match built on it goes to needs-review."""
     import io
     from pypdf import PdfReader
     reader = PdfReader(io.BytesIO(file_bytes))
     text = "\n".join((p.extract_text() or "") for p in reader.pages)
-    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
-    fields = {}
-    if lines:
-        fields["VendorName"] = {"valueString": lines[0], "confidence": 0.5}
-    for rx, order in _DATE_PATTERNS:
-        m = re.search(rx, text)
-        if m:
-            parts = dict(zip(order, m.groups()))
-            fields["InvoiceDate"] = {"valueDate": f"{parts['y']}-{parts['m']}-{parts['d']}",
-                                     "confidence": 0.5}
-            break
-    m = _TOTAL_RE.search(text)
-    if m:
-        amount = _parse_money(m.group(1))
-        if amount is not None:
-            fields["InvoiceTotal"] = {"valueCurrency": {"amount": amount, "currencyCode": "EUR"},
-                                      "confidence": 0.5}
+    fields = offline_extract.extract_fields(text, config.OWN_COMPANY_NAMES)
     return {"content": text, "pages": [{}] * len(reader.pages),
-            "documents": [{"fields": fields}] if fields else []}
+            "documents": [{"fields": fields}] if fields else [],
+            OFFLINE_MARKER: True}
 
 
 def analyze_raw(file_bytes: bytes, source_file: str, sidecar: Path = None) -> dict:
@@ -249,6 +235,7 @@ def invoices_from_analyze(analyze: dict, source_file: str):
     eur_amounts = _eur_amounts(content)
     text_tokens = _text_tokens(content)
     all_pages = list(range(1, total_pages + 1))
+    offline = bool(analyze.get(OFFLINE_MARKER))
 
     def _mk(doc, pages, doc_index, doc_count):
         fields = doc.get("fields", {}) if doc else {}
@@ -266,7 +253,8 @@ def invoices_from_analyze(analyze: dict, source_file: str):
             confidence=min(total_conf or 0.0, vendor_conf or 0.0),
             invoice_id=(inv_id or ""), pages=pages, doc_index=doc_index,
             doc_count=doc_count, source_pages_total=total_pages,
-            ref_tokens=ref_tokens, amount_candidates=eur_amounts, text_tokens=text_tokens)
+            ref_tokens=ref_tokens, amount_candidates=eur_amounts, text_tokens=text_tokens,
+            offline=offline)
 
     # Only treat the file as a multi-invoice stack when 2+ detected documents EACH
     # have their own InvoiceTotal. A single invoice that DI happens to segment across

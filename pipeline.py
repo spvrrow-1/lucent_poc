@@ -21,12 +21,14 @@ import argparse
 import csv
 import hashlib
 import json
+import shutil
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 import config
 import di_client
+import storage
 from bookkeeping.classifier import classify
 from charges_parser import parse_any
 from ignore_rules import from_record, reason_for
@@ -185,10 +187,46 @@ def run(data_dir=None, aliases_csv=None, ignore_csv=None) -> dict:
 
 
 def save(report: dict, path=None) -> Path:
-    path = Path(path or config.REPORT_FILE)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    return path
+    """Write the report. Encrypted when LUCENT_DATA_KEY is set (see storage.py)."""
+    return storage.write_json(Path(path or config.REPORT_FILE), report)
+
+
+def load(path=None):
+    """The last saved report, or None if there is none yet."""
+    return storage.read_json(Path(path or config.REPORT_FILE))
+
+
+# ------------------------------------------------------------------ demo data
+
+SAMPLE_DIR = Path(__file__).resolve().parent / "sample_data"
+
+
+def load_demo_data(data_dir=None) -> int:
+    """Copy the synthetic sample receipts and statements into the data
+    directory. Returns the number of files copied."""
+    data_dir = Path(data_dir or config.DATA_DIR)
+    copied = 0
+    for sub in ("receipts", "statements"):
+        target = data_dir / sub
+        target.mkdir(parents=True, exist_ok=True)
+        for f in sorted((SAMPLE_DIR / sub).iterdir()):
+            if f.is_file():
+                shutil.copy2(f, target / f.name)
+                copied += 1
+    return copied
+
+
+def foreign_files(data_dir=None) -> list:
+    """Files in receipts/ and statements/ that are not part of the sample set."""
+    data_dir = Path(data_dir or config.DATA_DIR)
+    out = []
+    for sub in ("receipts", "statements"):
+        sample = {f.name for f in (SAMPLE_DIR / sub).iterdir()}
+        folder = data_dir / sub
+        if folder.is_dir():
+            out.extend(f"{sub}/{f.name}" for f in sorted(folder.iterdir())
+                       if f.is_file() and f.name not in sample)
+    return out
 
 
 def _print(report: dict):

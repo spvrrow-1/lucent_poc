@@ -10,11 +10,25 @@ function el(tag, text, cls) {
   return e;
 }
 
+let hasReport = false;
+
+function say(text) { $("msg").textContent = text; }
+
 async function api(path, options) {
-  const res = await fetch(path, options);
+  const res = await fetch(path, Object.assign({ credentials: "same-origin" }, options));
   const body = await res.json().catch(() => ({}));
+  if (res.status === 401 && path !== "/api/login") showLogin();
   if (!res.ok) throw new Error(body.detail || res.statusText);
   return body;
+}
+
+function post(path, data) {
+  const options = { method: "POST" };
+  if (data !== undefined) {
+    options.headers = { "Content-Type": "application/json" };
+    options.body = JSON.stringify(data);
+  }
+  return api(path, options);
 }
 
 function money(v) {
@@ -28,11 +42,11 @@ function reviewCell(row) {
   for (const decision of ["confirmed", "rejected"]) {
     const b = el("button", decision === "confirmed" ? "confirm" : "reject");
     b.addEventListener("click", async () => {
-      await api("/api/review/" + row.id, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ decision }),
-      });
-      load();
+      try {
+        await post("/api/review/" + row.id, { decision });
+        await load();
+        say(decision + ": " + row.vendor);
+      } catch (e) { say(e.message); }
     });
     td.appendChild(b);
   }
@@ -40,6 +54,7 @@ function reviewCell(row) {
 }
 
 function render(rep) {
+  hasReport = true;
   const s = rep.summary;
   const summary = $("summary");
   summary.replaceChildren();
@@ -78,26 +93,71 @@ function render(rep) {
 }
 
 async function load() {
-  try { render(await api("/api/report")); $("msg").textContent = ""; }
-  catch (e) { $("msg").textContent = e.message; }
+  try { render(await api("/api/report")); }
+  catch (e) { say(e.message); }
 }
 
 async function upload(input, path) {
   if (!input.files.length) return;
   const form = new FormData();
   form.append("file", input.files[0]);
-  try { const r = await api(path, { method: "POST", body: form }); $("msg").textContent = "stored " + r.stored; }
-  catch (e) { $("msg").textContent = e.message; }
+  try { const r = await api(path, { method: "POST", body: form }); say("stored " + r.stored); }
+  catch (e) { say(e.message); }
   input.value = "";
 }
 
-$("run").addEventListener("click", async () => {
-  $("msg").textContent = "running...";
-  try { render(await api("/api/run", { method: "POST" })); $("msg").textContent = "done"; }
-  catch (e) { $("msg").textContent = e.message; }
+async function runPass() {
+  say("running...");
+  try { render(await post("/api/run")); say("done"); }
+  catch (e) { say(e.message); }
+}
+
+function showLogin() {
+  $("app").hidden = true;
+  $("logout").hidden = true;
+  $("login").hidden = false;
+  $("token").focus();
+}
+
+async function start() {
+  try {
+    const st = await api("/api/session");
+    if (st.auth_required && !st.authenticated) { showLogin(); return; }
+    $("login").hidden = true;
+    $("app").hidden = false;
+    $("logout").hidden = !st.auth_required;
+    const h = await api("/api/health");
+    $("mode").textContent = "extraction: " + h.extraction;
+    $("crypt").textContent = "encryption at rest: " + (h.encryption ? "on" : "off");
+    await load();
+  } catch (e) { say(e.message); }
+}
+
+$("login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    await post("/api/login", { token: $("token").value });
+    $("token").value = "";
+    say("");
+    start();
+  } catch (err) { say(err.message); $("app").hidden = true; }
+});
+$("logout").addEventListener("click", async () => {
+  try { await post("/api/logout"); } catch (e) { /* signed out either way */ }
+  showLogin();
+});
+$("demo").addEventListener("click", async () => {
+  try {
+    const r = await post("/api/demo");
+    say(r.copied + " demo files copied");
+    await runPass();
+  } catch (e) { say(e.message); }
+});
+$("run").addEventListener("click", runPass);
+$("export").addEventListener("click", (e) => {
+  if (!hasReport) { e.preventDefault(); say("Run a reconciliation first."); }
 });
 $("receipt").addEventListener("change", (e) => upload(e.target, "/api/receipts"));
 $("statement").addEventListener("change", (e) => upload(e.target, "/api/statements"));
 
-api("/api/health").then((h) => { $("mode").textContent = "extraction: " + h.extraction; });
-load();
+start();

@@ -10,6 +10,20 @@ import config
 SAMPLE = Path(__file__).resolve().parents[1] / "sample_data"
 
 
+@pytest.fixture(autouse=True)
+def clean_settings(monkeypatch):
+    """Every test starts from the demo defaults, whatever the shell exports."""
+    monkeypatch.setattr(config, "ACCESS_TOKEN", "")
+    monkeypatch.setattr(config, "DATA_KEY", "")
+    monkeypatch.setattr(config, "RATE_LIMIT_PER_MIN", 60)
+    monkeypatch.setattr(config, "LOGIN_LIMIT_PER_MIN", 10)
+    from webapp import main
+    main.sessions.clear()
+    main.write_limiter.reset()
+    main.login_limiter.reset()
+    yield
+
+
 @pytest.fixture
 def data_dir(tmp_path, monkeypatch):
     """A private copy of the synthetic sample data, wired into config."""

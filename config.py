@@ -60,3 +60,19 @@ OWN_COMPANY_NAMES = [n.strip().lower() for n in
 # --- Web server ---
 HOST = os.environ.get("LUCENT_HOST", "127.0.0.1")
 PORT = int(os.environ.get("LUCENT_PORT", "8000"))
+
+# Optional access token. Empty (the default) keeps the demo open on 127.0.0.1.
+# When set, every /api/ call needs it: the browser signs in once and gets a
+# session cookie, scripts send "Authorization: Bearer <token>".
+ACCESS_TOKEN = os.environ.get("LUCENT_TOKEN", "")
+MIN_TOKEN_LENGTH = 16
+SESSION_HOURS = float(os.environ.get("LUCENT_SESSION_HOURS", "12"))
+
+# Requests per minute and client for the endpoints that write or do work
+# (run, review, uploads, demo). Sign-in attempts have their own, lower limit.
+RATE_LIMIT_PER_MIN = int(os.environ.get("LUCENT_RATE_LIMIT_PER_MIN", "60"))
+LOGIN_LIMIT_PER_MIN = int(os.environ.get("LUCENT_LOGIN_LIMIT_PER_MIN", "10"))
+
+# Optional encryption at rest for what the app writes itself: the extraction
+# cache, the report and the review decisions. A Fernet key, see README.
+DATA_KEY = os.environ.get("LUCENT_DATA_KEY", "")

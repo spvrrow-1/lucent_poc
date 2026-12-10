@@ -67,6 +67,7 @@ class Invoice:
                                 # invoice number is shared across contractors.
     text_tokens: list = field(default_factory=list)  # significant words from the invoice text
                                 # (incl. the person it's billed for) for reimbursement linking.
+    offline: bool = False       # fields guessed by the offline fallback, never 'found'
 
 
 @dataclass
@@ -515,4 +516,19 @@ def match(charges, invoices, aliases, confidence_threshold=0.85):
 
     _reimbursement_pass(results, invoices)
     _tip_pass(results, invoices)
+    _offline_needs_review(results)
     return results
+
+
+def _offline_needs_review(results):
+    """Fields from the offline text fallback are guesses. Whatever pass matched
+    them and whatever the confidence threshold is, a human has to look."""
+    note = "offline text extraction, check the receipt"
+    for res in results:
+        bundle = res.invoices or ([res.invoice] if res.invoice else [])
+        if not any(getattr(inv, "offline", False) for inv in bundle):
+            continue
+        if res.status == "found":
+            res.status = "needs-review"
+        if note not in (res.notes or ""):
+            res.notes = f"{res.notes}; {note}" if res.notes else note
